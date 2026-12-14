@@ -191,57 +191,83 @@ void displayMenu()
 
 int main()
 {
+    // Login account ka index nikalta hai.
     int accountIndex = login();
 
+    // Login fail ho to program foran exit karta hai.
     if (accountIndex < 0)
     {
+        // Main function se zero return karke program band karta hai.
         return 0;
     }
 
+    // Logged-in student ka data initialize karta hai.
     Student student = {};
+    // Logged-in account ki identity student mein set karta hai.
     student.name = STUDENT_ACCOUNTS[accountIndex].name;
     student.rollNumber = STUDENT_ACCOUNTS[accountIndex].rollNumber;
 
+    // Project ka title screen par dikhata hai.
     std::cout << "\nStudents Marks & Grade Calculator\n";
 
+    // User Exit na chune tak menu loop repeat karta hai.
     while (true)
     {
+        // Menu screen par dikhata hai.
         displayMenu();
+        // User se 1 se 4 tak valid menu choice leta hai.
         int choice = readInteger("Choose an option: ", 1, 4);
 
+        // Choice 1 par student details entry process chalata hai.
         if (choice == 1)
         {
+            // Logged-in student ke marks enter karta hai.
             enterStudentDetails(student, STUDENT_ACCOUNTS[accountIndex]);
         }
+        // Choice 2 par available students ke results calculate karta hai.
         else if (choice == 2)
         {
+            // Agar logged-in student ke marks enter hain to result calculate karta hai.
             if (student.detailsEntered)
             {
+                // Logged-in student ka result calculate karta hai.
                 calculateResult(student);
+                // Result calculate hone ka message dikhata hai.
                 std::cout << "\nResult calculated successfully.\n";
             }
+            // Agar koi details enter nahi hui to warning dikhata hai.
             else
             {
+                // No details ka message dikhata hai.
                 std::cout << "\nNo student details have been entered.\n";
             }
         }
+        // Choice 3 par calculated results display karta hai.
         else if (choice == 3)
         {
+            // Agar result calculate ho chuka hai to display karta hai.
             if (student.resultCalculated)
             {
+                // Logged-in student ka result display karta hai.
                 displayResult(student);
             }
+            // Agar result calculate nahi hua to message dikhata hai.
             else
             {
+                // No results ka message dikhata hai.
                 std::cout << "\nNo calculated results to display.\n";
             }
         }
+        // Choice 4 par program exit karta hai.
         else
         {
+            // Exit hone ka thank-you message dikhata hai.
             std::cout << "\nThank you! Application exited.\n";
+            // Infinite menu loop ko break karta hai.
             break;
         }
     }
 
+    // Successful program completion ki zero value return karta hai.
     return 0;
 }
